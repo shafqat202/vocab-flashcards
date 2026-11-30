@@ -1,0 +1,46 @@
+======================================================================
+VOCABULARY FLASHCARDS - EXTRACTION & QUALITY CONTROL REPORT
+======================================================================
+
+1. SOURCE PDF FILES
+   PDF 1: Sam Burchers - Vocabulary Cartoons_ SAT Word Power 1th(2007, New Monic Books).pdf
+          Total Pages: 290
+          Text Extraction: Embedded text (pdfplumber) - 0 OCR pages required
+          Vocabulary Records Extracted: 290
+
+   PDF 2: Sam Burchers, Bryan E. Burchers - Vocabulary Cartoons II_ SAT Word Power (2007, New Monic Books).pdf
+          Total Pages: 318
+          Text Extraction: Scanned image PDF - OCR (Tesseract) used on all 318 pages
+          Vocabulary Records Extracted: 290
+          Review Quiz Pages (rendered to original_pages/, excluded from flashcards): 28
+
+2. PROCESSING MANIFEST VERIFICATION
+   Total Pages Across Both PDFs:   608
+   Pages Successfully Processed:   608 (100%)
+   Original Page Images Saved:     608 (original_pages/*.webp)
+   Missing Page Images:            0
+   Total Vocabulary Records:       580
+   Cartoon Illustrations Cropped:  579 (images/*.webp)
+   OCR-Required Pages:             318 (PDF 2 pages 1-318)
+   Uncertain Headwords:            0
+   Duplicate Headwords Across Books: None (retained in original page order)
+
+3. ALPHABETICAL GROUP DISTRIBUTION (A-Z)
+   A:67  B:34  C:66  D:51  E:48  F:23  G:20  H:11  I:20  J:3  K:3  L:19  M:30  N:8  O:14  P:63  Q:8  R:20  S:36  T:16  U:3  V:7  W:8  Y:1  Z:1
+
+4. PDF 2 REVIEW PAGE ACCOUNTING (28 Pages, Rendered & Preserved)
+   Every 11th page in PDF 2 (pages 11, 22, 33, ..., 308) is a 'REVIEW #N'
+   matching/fill-in-the-blank quiz page rather than a vocabulary entry.
+   All 28 review pages were rendered into original_pages/ so no page was
+   silently omitted, and were used to cross-verify the preceding 10 words.
+
+5. UNCERTAIN HEADWORDS VERIFICATION LIST
+   None. All 580 vocabulary headwords passed automated pattern and
+   review-list cross-verification with high confidence.
+
+6. NOTES ON METADATA
+   - Pronunciation was extracted for all 580/580 entries.
+   - Part of speech was extracted and validated for 507/580 entries
+     (omitted where absent in the book or where italic single-letter OCR
+     could not be reliably verified; always visible on the back page image).
+======================================================================

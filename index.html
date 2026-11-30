@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="description" content="Offline SAT Vocabulary Flashcards built from Vocabulary Cartoons I & II" />
+  <title>Vocabulary Cartoons Flashcards</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">VC</span>
+        <div>
+          <h1>Vocab Cartoons</h1>
+          <p id="header-subtitle" class="subtitle">Loading deck...</p>
+        </div>
+      </div>
+
+      <div class="mode-switcher" role="tablist" aria-label="Learning Mode">
+        <button id="btn-mode-seq" class="mode-btn active" role="tab" aria-selected="true" data-mode="sequential">
+          Sequential
+        </button>
+        <button id="btn-mode-alpha" class="mode-btn" role="tab" aria-selected="false" data-mode="random_alpha">
+          A–Z Random
+        </button>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-open-letters" class="icon-btn" title="A–Z Progress & Letters" aria-label="A to Z Progress">
+          <span class="btn-label">A–Z</span>
+        </button>
+        <button id="btn-open-collections" class="icon-btn" title="Search & Collections" aria-label="Search and Collections">
+          <span class="btn-label">Library</span>
+        </button>
+        <button id="btn-open-settings" class="icon-btn" title="Backup, Restore & Settings" aria-label="Settings and Backup">
+          <span class="btn-label">Backup</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress Strip -->
+    <section class="progress-strip" aria-label="Session Progress">
+      <div class="progress-meta">
+        <span id="session-context" class="context-pill">Mode A · Book 1</span>
+        <span id="session-counter" class="counter-text">0 / 0</span>
+        <span id="overall-stats" class="stats-mini">✓ 0 · ★ 0 · ! 0</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+      </div>
+      <!-- Quick A-Z Strip (visible in Mode B) -->
+      <div id="alpha-quick-bar" class="alpha-quick-bar hidden" aria-label="Select Alphabetical Group"></div>
+    </section>
+
+    <!-- Main Flashcard Stage -->
+    <main class="stage">
+      <div id="empty-state" class="empty-state hidden">
+        <h2 id="empty-title">Session Complete!</h2>
+        <p id="empty-desc">You have completed this set.</p>
+        <div class="empty-actions">
+          <button id="btn-empty-primary" class="primary-btn">Continue</button>
+          <button id="btn-empty-secondary" class="secondary-btn">Restart</button>
+        </div>
+      </div>
+
+      <div id="card-wrapper" class="card-wrapper">
+        <!-- Swipe feedback overlays -->
+        <div id="swipe-badge-left" class="swipe-badge swipe-left">DIFFICULT</div>
+        <div id="swipe-badge-right" class="swipe-badge swipe-right">REMEMBERED</div>
+
+        <div id="flashcard" class="flashcard" tabindex="0" aria-label="Vocabulary Flashcard">
+          <!-- FRONT FACE -->
+          <div class="card-face card-front">
+            <div class="card-top-bar">
+              <div class="card-source-tags">
+                <span id="card-book-tag" class="tag tag-book">Book 1 · p.1</span>
+                <span id="card-status-tag" class="tag tag-status hidden"></span>
+              </div>
+              <div class="card-front-tools">
+                <button id="btn-toggle-illus" class="mini-btn" title="Toggle cartoon hint on front">
+                  Hide Cartoon
+                </button>
+                <button id="btn-bookmark" class="star-btn" title="Bookmark word (B)" aria-label="Bookmark">
+                  ☆
+                </button>
+              </div>
+            </div>
+
+            <div class="front-body">
+              <div class="word-header">
+                <h2 id="card-headword" class="headword">LOADING</h2>
+                <div class="word-meta">
+                  <span id="card-pron" class="pronunciation"></span>
+                  <span id="card-pos" class="pos-badge"></span>
+                </div>
+              </div>
+
+              <div id="front-illus-wrap" class="front-illus-wrap">
+                <img id="card-illus" class="front-illus" src="" alt="Vocabulary cartoon illustration" decoding="async" />
+              </div>
+            </div>
+
+            <div class="card-footer-hint">
+              <span>Tap <strong>Reveal</strong> or press <kbd>Space</kbd> · Swipe ← Difficult / → Remembered</span>
+            </div>
+          </div>
+
+          <!-- BACK FACE -->
+          <div class="card-face card-back">
+            <div class="card-top-bar">
+              <div class="card-source-tags">
+                <span id="back-word-tag" class="tag tag-word">WORD</span>
+                <span id="back-book-tag" class="tag tag-book">Book 1 · p.1</span>
+              </div>
+              <div class="card-front-tools">
+                <button id="btn-zoom-page" class="mini-btn" title="Open full-size page image">
+                  Zoom
+                </button>
+                <button id="btn-bookmark-back" class="star-btn" title="Bookmark word (B)" aria-label="Bookmark">
+                  ☆
+                </button>
+              </div>
+            </div>
+
+            <div class="back-page-wrap">
+              <img id="card-back-img" class="back-page-img" src="" alt="Complete original PDF page" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Controls -->
+      <div class="controls-bar">
+        <button id="btn-prev" class="nav-btn" title="Previous card (P)" aria-label="Previous card">
+          ◀ Prev
+        </button>
+
+        <div class="action-group">
+          <button id="btn-difficult" class="action-btn btn-diff" title="Mark Difficult (← Left Arrow)">
+            ← Difficult
+          </button>
+          <button id="btn-reveal" class="action-btn btn-flip" title="Flip card (Space)">
+            Reveal
+          </button>
+          <button id="btn-remembered" class="action-btn btn-rem" title="Mark Remembered (→ Right Arrow)">
+            Remembered →
+          </button>
+        </div>
+
+        <button id="btn-next" class="nav-btn" title="Next card (N)" aria-label="Next card">
+          Next ▶
+        </button>
+      </div>
+
+      <p class="kbd-legend">
+        Keyboard: <kbd>Space</kbd> Reveal · <kbd>←</kbd> Difficult · <kbd>→</kbd> Remembered · <kbd>P</kbd>/<kbd>N</kbd> Prev/Next · <kbd>B</kbd> Bookmark · <kbd>/</kbd> Search
+      </p>
+    </main>
+  </div>
+
+  <!-- MODAL: A-Z Letter Progress -->
+  <div id="modal-letters" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-letters-title">
+    <div class="modal-backdrop" data-close="modal-letters"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modal-letters-title">Alphabetical Progress (A–Z)</h3>
+        <button class="close-btn" data-close="modal-letters" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-note">Select any letter to jump directly into that group in <strong>A–Z Random</strong> mode. Completed groups are highlighted in green.</p>
+        <div id="letter-grid" class="letter-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Search & Collections -->
+  <div id="modal-collections" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-collections-title">
+    <div class="modal-backdrop" data-close="modal-collections"></div>
+    <div class="modal-panel modal-panel-lg">
+      <div class="modal-header">
+        <h3 id="modal-collections-title">Search &amp; Collections</h3>
+        <button class="close-btn" data-close="modal-collections" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="search-row">
+          <input id="search-input" type="search" placeholder="Search headword, pronunciation, or page (e.g., ABHOR, p.42)..." autocomplete="off" />
+          <select id="filter-book" aria-label="Filter by book">
+            <option value="all">Both Books</option>
+            <option value="1">Book 1</option>
+            <option value="2">Book 2</option>
+          </select>
+        </div>
+
+        <div class="collection-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="all">All (<span id="count-all">0</span>)</button>
+          <button class="tab-btn" data-tab="bookmarks">★ Bookmarks (<span id="count-bookmarks">0</span>)</button>
+          <button class="tab-btn" data-tab="difficult">! Difficult (<span id="count-difficult">0</span>)</button>
+          <button class="tab-btn" data-tab="remembered">✓ Remembered (<span id="count-remembered">0</span>)</button>
+        </div>
+
+        <div id="collection-list" class="collection-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Backup, Restore & Settings -->
+  <div id="modal-settings" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+    <div class="modal-backdrop" data-close="modal-settings"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modal-settings-title">Progress Backup &amp; Settings</h3>
+        <button class="close-btn" data-close="modal-settings" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body settings-body">
+        <div class="stat-cards">
+          <div class="stat-card">
+            <span class="stat-num" id="stat-total">0</span>
+            <span class="stat-lbl">Total Words</span>
+          </div>
+          <div class="stat-card stat-green">
+            <span class="stat-num" id="stat-rem">0</span>
+            <span class="stat-lbl">Remembered</span>
+          </div>
+          <div class="stat-card stat-amber">
+            <span class="stat-num" id="stat-diff">0</span>
+            <span class="stat-lbl">Difficult</span>
+          </div>
+          <div class="stat-card stat-blue">
+            <span class="stat-num" id="stat-bm">0</span>
+            <span class="stat-lbl">Bookmarked</span>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h4>Backup &amp; Restore Progress (JSON)</h4>
+          <p class="modal-note">Your progress is saved automatically in this browser's local storage, separate from <code>vocabulary.json</code>. Export a JSON backup anytime to move between Windows and Android.</p>
+          <div class="btn-row">
+            <button id="btn-export-progress" class="primary-btn">Download Backup (.json)</button>
+            <label class="secondary-btn file-label">
+              Restore Backup (.json)
+              <input id="input-import-progress" type="file" accept=".json,application/json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h4>Session Controls</h4>
+          <div class="btn-row">
+            <button id="btn-reshuffle-letter" class="secondary-btn">Reshuffle Current Letter</button>
+            <button id="btn-reset-seq" class="secondary-btn">Restart Sequential (Card 1)</button>
+            <button id="btn-reset-all" class="danger-btn">Reset All Progress</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Fullscreen Zoom for Back Page -->
+  <div id="modal-zoom" class="modal hidden" role="dialog" aria-modal="true" aria-label="Full Page View">
+    <div class="modal-backdrop" data-close="modal-zoom"></div>
+    <div class="zoom-panel">
+      <button class="close-btn zoom-close" data-close="modal-zoom" aria-label="Close zoom">✕</button>
+      <img id="zoom-img" src="" alt="Full-size original PDF page" />
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Companion data fallback for file:// protocol (vocabulary.json is used over HTTP) -->
+  <script src="vocabulary_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
